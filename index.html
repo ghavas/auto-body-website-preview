@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jacob’s Auto Body &amp; Collision</title>
+<meta name="claude:search" content="Draft website for an auto shop that does both collision and mechanical repair. Visitors slide across an orange car to see the parts under the paint, read about services, check a warning-sign guide, follow steps after an accident, fill in an appointment request and find contact details. Blue, black and orange. Also: body shop site, mechanic site, garage homepage.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Collision repair, paint and mechanical service in one shop.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Saira+Semi+Condensed:wght@600;700&display=swap">
+<style>
+/* Brand colors: change these when the shop colors arrive */
+:root{color-scheme:light;--wall:#1b57c6;--ink:#0d1116;--accent:#ff7a1a;--hover:#ffa45e;--alert:#a84300;--white:#fff;--pale:#e8f0fd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:"Saira Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);max-width:17ch}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:.5em}
+h3{font-size:22px}
+p{margin:.5em 0 0;max-width:66ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.draft{background:var(--ink);color:#fff;font-size:14px;padding:8px max(5vw,16px)}
+.hero{color:#fff;background:linear-gradient(#123f98,var(--wall) 74%,#27467f 74%,#1c3361)}
+header{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding:14px max(5vw,16px)}
+header b{font:700 23px/1.1 "Saira Semi Condensed",sans-serif;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px}
+nav a:hover{text-decoration:underline}
+.top{padding:clamp(18px,3vw,36px) max(5vw,16px) 26px}
+.lead{display:flex;flex-wrap:wrap;gap:18px 48px;align-items:end;justify-content:space-between}
+.lead>div{flex:1 1 320px;max-width:520px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin:14px 10px 0 0;background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none;border-radius:4px}
+.btn:hover{background:var(--hover)}.btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn.alt:hover{background:#fff;color:var(--ink)}
+#car{display:block;width:100%;margin-top:14px}
+#car text{font:600 17px "Public Sans",sans-serif;fill:#fff}
+.slide{font-weight:700}
+.slide label{display:flex;justify-content:space-between;gap:12px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:ew-resize}
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.duo>section{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.duo .a{background:var(--accent);color:var(--ink)}.duo .b{background:var(--ink);color:#fff}
+.duo dl{margin:0}dt{font:700 21px/1.2 "Saira Semi Condensed",sans-serif;margin-top:20px}dd{margin:4px 0 0;max-width:54ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px;margin:0;padding:0;list-style:none}
+.steps li{border-top:3px solid var(--accent);padding-top:12px}
+@media(min-width:900px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pale{background:var(--pale)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pick button{min-height:44px;padding:0 16px;font:600 16px "Public Sans",sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:4px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;padding:8px 16px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:13px 16px 13px 0;border-bottom:1px solid #b9c8e2;vertical-align:top}
+td:first-child,.now{font-weight:700}.now{color:var(--alert)}
+.wall{background:var(--wall);color:#fff}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 60px}
+details{border-top:1px solid #b9c8e2}details:last-child{border-bottom:1px solid #b9c8e2}
+summary{padding:15px 0;font-weight:700;cursor:pointer}details p{margin:0 0 18px}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:32px 56px}
+.find td{border-color:#7fa3e6;padding:7px 0}.find td:first-child{font-weight:400}.find td:last-child{text-align:right;font-weight:700}
+.big{font:700 32px/1.2 "Saira Semi Condensed",sans-serif}
+ul.need{margin:10px 0 0;padding-left:20px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 60px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+form .w{grid-column:1/-1}[hidden]{display:none!important}
+.f label{display:block;font-weight:700;margin-bottom:5px}.f small{font-size:15px;font-weight:400}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:10px 12px;font:16px/1.4 "Public Sans",sans-serif;color:var(--ink);background:#fff;border:2px solid #5d6b85;border-radius:4px}
+.f textarea{min-height:120px;resize:vertical}.f :focus-visible{outline:3px solid var(--wall);outline-offset:1px}
+.f [aria-invalid=true]{border-color:#b3261e}.err{color:#b3261e;font-weight:600;font-size:15px;margin:5px 0 0}
+button.btn{border:0;font:700 17px "Public Sans",sans-serif;cursor:pointer}button.btn:disabled{opacity:.6}
+#done{border-top:3px solid var(--accent);padding-top:14px}#done dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:0 16px}
+#done dt,#done dd{font:16px/1.5 "Public Sans",sans-serif;margin:0;padding:8px 0;overflow-wrap:anywhere}#done dt{font-weight:700}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}#done dl{grid-template-columns:minmax(0,7em) minmax(0,1fr)}}
+footer{background:var(--ink);color:#fff;padding:26px max(5vw,16px);font-size:15px}
+@media(max-width:760px){.duo,.faq,.book{grid-template-columns:minmax(0,1fr)}#car .lab{display:none}#car{margin-top:26px}
+.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid #b9c8e2}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-size:18px}}
+</style></head><body>
+<div class="draft">Preview only. The shop name, phone and address are samples, the service list needs the owner's OK, and the appointment form sends nothing yet.</div>
+<div class="hero">
+<header><b data-s="name"></b><nav aria-label="Main"><a href="#collision">Collision</a><a href="#mechanical">Mechanical</a><a href="#accident">After an accident</a><a href="#signs">Warning signs</a><a href="#book">Appointments</a><a href="#contact">Contact</a></nav></header>
+<main class="top"><div class="in">
+<div class="lead"><h1>Collision and mechanical repair in one shop</h1>
+<div><p>Dents, paint and crash damage on the outside. Brakes, engine and suspension underneath. Bring the car to one place for all of it.</p>
+<a class="btn" href="#book">Request an appointment</a><a class="btn alt" data-tel></a></div></div>
+<svg id="car" viewBox="0 0 1200 470" role="img" aria-label="Side view of an orange car. The front half is cut away to show the engine, battery, brakes and suspension.">
+<defs>
+<linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa04d"/><stop offset=".48" stop-color="#f97316"/><stop offset="1" stop-color="#b84a06"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3eefc"/><stop offset="1" stop-color="#3c5f94"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f3"/><stop offset="1" stop-color="#8b9c9d"/></linearGradient>
+<path id="bd" d="M70 330C58 300 62 262 84 246C150 220 260 206 370 200C430 156 500 112 590 100C700 88 800 104 870 150C910 176 940 194 980 199C1040 203 1080 211 1094 232C1108 260 1106 300 1096 336Q1094 352 1080 352H985A85 85 0 0 0 815 352H355A85 85 0 0 0 185 352H92Q74 350 70 330Z"/>
+<clipPath id="bc"><use href="#bd"/></clipPath>
+<clipPath id="cut"><rect id="cr" x="505" y="0" width="700" height="470"/></clipPath>
+<g id="wh"><circle r="73" fill="#1b2422"/><circle r="51" fill="url(#mt)"/><circle r="43" fill="#4a5a5b"/><g fill="url(#mt)"><path id="sp" d="M-7 -4L-12 -46H12L7 -4Z"/><use href="#sp" transform="rotate(72)"/><use href="#sp" transform="rotate(144)"/><use href="#sp" transform="rotate(216)"/><use href="#sp" transform="rotate(288)"/></g><circle r="12" fill="#26302f"/></g>
+<g id="bk"><circle r="73" fill="none" stroke="#1b2422" stroke-width="20" transform="scale(.87)"/><circle r="45" fill="url(#mt)" stroke="#5c6c6d" stroke-width="2"/><circle r="19" fill="#5c6c6d"/><path d="M22-42A47 47 0 0 1 47 10L30 7A30 30 0 0 0 14-27Z" fill="#ff7a1a"/></g>
+<path id="sg" d="M-16 0L16 10L-16 20L16 30L-16 40L16 50L-16 60L16 70" fill="none" stroke="#14211f" stroke-width="7" stroke-linejoin="round"/>
+</defs>
+<ellipse cx="585" cy="424" rx="540" ry="17" fill="#14211f" opacity=".35"/>
+<use href="#bd" fill="#dbe8ff" fill-opacity=".72" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>
+<g stroke-linejoin="round">
+<path d="M480 326H770L800 300H960L1010 332H1088" fill="none" stroke="#75898a" stroke-width="13"/>
+<rect x="590" y="310" width="120" height="30" rx="14" fill="url(#mt)" stroke="#56686a" stroke-width="2"/>
+<rect x="96" y="250" width="22" height="80" rx="4" fill="#56686a"/><path d="M101 262h12M101 274h12M101 286h12M101 298h12M101 310h12" stroke="#d5dfdf" stroke-width="3"/>
+<path d="M176 236H330L346 254V318L320 338H200L176 312Z" fill="url(#mt)" stroke="#3f5051" stroke-width="3"/>
+<path d="M186 226H322V246H186Z" fill="#ff7a1a"/><path d="M200 262V300M226 262V300M252 262V300M278 262V300M304 262V300" stroke="#6d8081" stroke-width="7" stroke-linecap="round"/>
+<circle cx="158" cy="262" r="17" fill="#3f5051"/><circle cx="158" cy="308" r="22" fill="#3f5051"/><path d="M141 262L136 308M175 262L180 308" stroke="#14211f" stroke-width="5"/>
+<path d="M346 262L410 276L482 304V336H346Z" fill="#8fa1a2" stroke="#3f5051" stroke-width="3"/>
+<rect x="356" y="214" width="62" height="42" rx="3" fill="#26302f"/><path d="M366 214v-8h12v8M396 214v-8h12v8" fill="#ff7a1a"/>
+<use href="#sg" x="270" y="212"/><use href="#sg" x="900" y="212"/>
+</g>
+<use href="#bk" x="270" y="350"/><use href="#bk" x="900" y="350"/>
+<g clip-path="url(#cut)">
+<use href="#bd" fill="url(#pt)"/>
+<path d="M172 352a98 98 0 0 1 196 0zM802 352a98 98 0 0 1 196 0z" fill="#140f0c"/>
+<g clip-path="url(#bc)"><path d="M60 306C400 326 800 326 1110 300V360H60Z" fill="#6b2a04" opacity=".55"/><path d="M80 252C300 218 760 214 1094 238" fill="none" stroke="#ffe0c2" stroke-width="5" opacity=".75"/><path d="M60 246L112 240Q106 268 66 276Z" fill="#fff3cf"/><path d="M1106 236L1052 228Q1056 258 1108 262Z" fill="#a3121c"/></g>
+<path d="M404 202C456 162 515 128 596 118L638 116V204Z" fill="url(#gl)"/><path d="M656 115C740 111 806 124 848 156Q878 180 906 200L656 204Z" fill="url(#gl)"/>
+<path d="M700 116L668 203H712L752 119Z" fill="#fff" opacity=".28"/>
+<path d="M647 112V330M416 208C404 250 408 300 424 332H806M806 210Q826 236 818 262" fill="none" stroke="#6b2a04" stroke-width="3"/>
+<path d="M590 232h38M764 232h38" stroke="#fff0e2" stroke-width="7" stroke-linecap="round"/>
+<path d="M418 200q-4-24 24-24q18 2 14 24z" fill="#c9560b"/>
+<use href="#wh" x="270" y="350"/><use href="#wh" x="900" y="350"/></g>
+<path id="ln" d="M505 60V430" stroke="#fff" stroke-width="3"/>
+<g class="lab" id="labs"></g>
+</svg>
+<div class="slide"><label for="cutr"><span>Mechanical</span><span>Body and paint</span></label><input type="range" id="cutr" min="0" max="1200" value="505" aria-label="Slide to see under the paint"></div>
+</div></main></div>
+
+<div class="duo">
+<section class="a" id="collision"><h2>Collision and body</h2><dl>
+<dt>Crash repair</dt><dd>Bumpers, fenders, doors and quarter panels repaired or replaced, then lined up so the gaps are even.</dd>
+<dt>Frame and structure</dt><dd>The structure is measured against the manufacturer's dimensions and straightened when it is out.</dd>
+<dt>Paint and refinishing</dt><dd>Color matching, blending into nearby panels, and clear coat.</dd>
+<dt>Dents and hail</dt><dd>Small dents can often be worked out from behind without repainting. Deeper ones need filler and paint.</dd>
+<dt>Glass, lights and trim</dt><dd>Windshields, headlights, mirrors and moldings damaged in the same hit.</dd>
+<dt>Cameras and sensors</dt><dd>Many newer cars need their driver-assist cameras and radar recalibrated after a repair.</dd></dl></section>
+<section class="b" id="mechanical"><h2>Mechanical</h2><dl>
+<dt>Brakes</dt><dd>Pads, rotors, calipers, lines and fluid.</dd>
+<dt>Engine and diagnostics</dt><dd>Check-engine lights, misfires, leaks and overheating. The fault is found first, then you get a price.</dd>
+<dt>Steering and suspension</dt><dd>Shocks, struts, ball joints, tie rods and wheel alignment. These parts often get hurt in a crash too.</dd>
+<dt>Battery and electrical</dt><dd>Batteries, alternators, starters and wiring faults.</dd>
+<dt>Heating and air conditioning</dt><dd>Leak checks, compressors, blower motors and heater problems.</dd>
+<dt>Routine service</dt><dd>Oil, filters, fluids, belts, hoses and tires, on the schedule in your owner's manual.</dd></dl></section></div>
+
+<section class="band" id="accident"><div class="in"><h2>What to do after an accident</h2><ol class="steps six">
+<li><h3>Get safe</h3><p>Turn on your hazard lights and move out of traffic if the car will drive. Call 911 if anyone is hurt or the road is blocked.</p></li>
+<li><h3>Take photos</h3><p>Get all sides of every car, the plates, the road and any signs. Do it before the cars are moved if that is safe.</p></li>
+<li><h3>Swap details</h3><p>Names, phone numbers, insurance companies, policy numbers and plates. Get contact details for witnesses too.</p></li>
+<li><h3>Call your insurer</h3><p>Report it soon and write down the claim number. Ask about your deductible, towing and rental cover.</p></li>
+<li><h3>Choose your shop</h3><p>Insurers may suggest one, but in most states the choice is yours. Tell them where the car is going.</p></li>
+<li><h3>Check before you drive</h3><p>Leaking fluid, a rubbing tire, a loose hood, broken lights or a deployed airbag all mean the car should be towed.</p></li>
+</ol></div></section>
+
+<section class="band pale" id="signs"><div class="in"><h2>Warning signs and how soon to act</h2>
+<div class="pick" id="pick" role="group" aria-label="Filter by type"></div>
+<table class="stack"><thead><tr><th>What you notice</th><th>Common causes</th><th>How soon</th></tr></thead><tbody id="rows"></tbody></table>
+<p>This is a general guide. Your car may need a proper look to find the cause.</p></div></section>
+
+<section class="band"><div class="in"><h2>How a repair goes</h2><ol class="steps">
+<li><h3>Look and estimate</h3><p>The car is inspected and you get a written price for the work that can be seen.</p></li>
+<li><h3>Approval and parts</h3><p>You approve the work, or your insurer does on a claim, and parts are ordered.</p></li>
+<li><h3>Repair</h3><p>Taking a car apart can show hidden damage. If it does, you hear about the added cost before work goes on.</p></li>
+<li><h3>Check and pickup</h3><p>The car is tested, cleaned and gone over with you before you take it home.</p></li></ol></div></section>
+
+<section class="band pale"><div class="in faq"><h2>Common questions</h2><div>
+<details open><summary>Can body and mechanical work be done in one visit?</summary><p>Often, yes. A front-end hit can damage the radiator, suspension or alignment as well as the bumper, so it helps to have both checked together. Some jobs still wait on parts.</p></details>
+<details><summary>Do I need more than one estimate?</summary><p>That depends on your insurer, and many ask for only one. If you are paying yourself, a second estimate can help you compare. Check that both cover the same work and the same type of parts.</p></details>
+<details><summary>What is a supplement?</summary><p>It is an addition to the first estimate for damage found once the car is apart. On an insurance claim, the shop sends it to the insurer for approval.</p></details>
+<details><summary>What is the difference between OEM and aftermarket parts?</summary><p>OEM parts come from the car's manufacturer. Aftermarket parts are made by other companies and usually cost less. Recycled parts come from other vehicles. Your estimate should say which type is used.</p></details>
+<details><summary>Who pays the deductible?</summary><p>You do, normally to the shop when you pick up the car. If the other driver was at fault, your insurer may be able to recover it for you.</p></details>
+<details><summary>How long will it take?</summary><p>Many brake jobs and routine services take a day or less. Body and paint work takes from a few days to several weeks, depending on damage, parts and insurance approval.</p></details>
+</div></div></section>
+
+<section class="band" id="book"><div class="in book"><div><h2>Request an appointment</h2><p>Tell us who you are and what the car needs. Pick the day that suits you, and the shop will contact you to confirm a time.</p><p><b>Your appointment is not set until the shop confirms it.</b></p><p>If the car isn't safe to drive, call instead: <b data-s="phone"></b></p></div>
+<div><form id="bk-form" name="appointment" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<input type="hidden" name="form-name" value="appointment"><p hidden><label>Leave this empty <input name="bot-field" id="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div class="f w"><label for="b-name">Name</label><input id="b-name" name="name" autocomplete="name" maxlength="100" data-req="Enter your name."></div>
+<div class="f"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" data-req="Enter a phone number."></div>
+<div class="f"><label for="b-email">Email <small>(optional)</small></label><input id="b-email" name="email" type="email" autocomplete="email" maxlength="150"></div>
+<div class="f"><label for="b-work">What is it for?</label><select id="b-work" name="type of work" data-req="Choose the type of work."><option value="">Choose one</option><option>Collision or body work</option><option>Mechanical repair</option><option>Routine service</option><option>Both body and mechanical</option><option>Not sure</option></select></div>
+<div class="f"><label for="b-car">Vehicle</label><input id="b-car" name="vehicle" maxlength="100" placeholder="Year, make and model" data-req="Enter the year, make and model."></div>
+<div class="f w"><label for="b-why">What's going on with the car?</label><textarea id="b-why" name="reason" maxlength="1500" data-req="Describe the damage, problem or service you need."></textarea></div>
+<div class="f"><label for="b-day">Preferred day</label><input id="b-day" name="preferred day" type="date" data-req="Choose a day."></div>
+<div class="f"><label for="b-time">Preferred time</label><select id="b-time" name="preferred time"><option>Any time</option><option>Morning, 9 am to noon</option><option>Early afternoon, noon to 3 pm</option><option>Late afternoon, 3 to 6 pm</option></select></div>
+<div class="w"><button class="btn" id="b-send">Send request</button><p class="err" id="b-err" role="alert" hidden></p></div></form>
+<div id="done" tabindex="-1" hidden><h3 id="d-head"></h3><p id="d-text"></p><dl id="d-list"></dl><button class="btn" type="button" id="d-again"></button></div></div></div></section>
+
+<section class="band wall" id="contact"><div class="in"><h2>Contact the shop</h2><div class="find">
+<div><h3>Call or stop in</h3><p class="big" data-s="phone"></p><p data-s="address"></p><p>For a crash estimate, bring the car if it is safe to drive.</p><a class="btn" data-tel></a></div>
+<div><h3>Hours</h3><table><tbody id="hrs"></tbody></table></div>
+<div><h3>Have this ready</h3><ul class="need"><li>Year, make, model and mileage</li><li>The VIN, on the dash by the windshield</li><li>Your insurer and claim number, if you have one</li><li>Photos of the damage</li><li>When the noise or warning light started</li></ul></div>
+</div></div></section>
+<footer><div class="in"><b data-s="name"></b>, <span data-s="address"></span>. <span data-s="phone"></span></div></footer>
+<script>
+/* ===== SHOP DETAILS: change these and the whole page updates ===== */
+const SHOP={
+  name:"Jacob’s Auto Body & Collision",
+  phone:"(555) 555-0100",
+  address:"100 Sample Street, Your Town",
+  hours:[["Monday to Saturday","9:00 am to 6:00 pm"],["Sunday","Closed"]],
+  closedDays:[0],      // days customers can't pick: 0 is Sunday, 6 is Saturday
+  bookingLive:false    // set to true once the site is hosted on Netlify with form detection on
+};
+/* ================================================================= */
+{
+const $=i=>document.getElementById(i);
+document.querySelectorAll('[data-s]').forEach(e=>e.textContent=SHOP[e.dataset.s]);
+document.querySelectorAll('[data-tel]').forEach(e=>{e.href='tel:'+SHOP.phone.replace(/\D/g,'');e.textContent='Call '+SHOP.phone});
+$('hrs').innerHTML=SHOP.hours.map(h=>`<tr><td>${h[0]}</td><td>${h[1]}</td></tr>`).join('');
+// label, text x, text y, anchor, part x, part y, 1 = mechanical
+const L=[['Radiator',60,150,'start',107,250,1],['Engine',190,120,'start',240,228,1],['Battery',330,90,'start',386,206,1],['Brakes',120,452,'middle',240,385,1],['Suspension',400,452,'middle',286,262,1],['Glass',560,50,'middle',560,140,0],['Doors',740,50,'middle',720,260,0],['Quarter panel',930,90,'middle',960,230,0],['Bumper and lights',1190,150,'end',1085,245,0]];
+const draw=()=>{const x=+$('cutr').value;$('cr').setAttribute('x',x);$('ln').setAttribute('d',`M${x} 60V430`);
+$('labs').innerHTML=L.filter(l=>l[6]?l[4]<x:l[4]>x).map(l=>{const tx=l[3]=='start'?l[1]+28:l[3]=='end'?l[1]-60:l[1],y=l[2]>300?l[2]-18:l[2]+8;return `<path d="M${tx} ${y}L${l[4]} ${l[5]}" stroke="#fff" stroke-width="2"/><circle cx="${l[4]}" cy="${l[5]}" r="5" fill="#fff" stroke="#14211f" stroke-width="2"/><text x="${l[1]}" y="${l[2]}" text-anchor="${l[3]}">${l[0]}</text>`}).join('')};
+$('cutr').addEventListener('input',draw);draw();
+const W=[
+['Brakes','Grinding when you brake','Pads worn down to metal','Stop driving'],
+['Brakes','Soft or sinking brake pedal','Fluid leak, air in the lines, failing master cylinder','Stop driving'],
+['Brakes','Squealing when you brake','Worn pads, dust or glazing','This week'],
+['Engine','Temperature gauge in the red','Low coolant, bad thermostat, water pump or fan','Stop driving'],
+['Engine','Oil pressure light','Low oil, failing pump or sensor','Stop driving'],
+['Engine','Flashing check-engine light','Misfire that can ruin the catalytic converter','Stop driving'],
+['Engine','Steady check-engine light','Many causes, from a loose gas cap to a sensor','This week'],
+['Steering','Car pulls to one side','Alignment, tire pressure or a sticking brake','This week'],
+['Steering','Clunk over bumps','Worn ball joint, sway bar link or strut mount','This week'],
+['Electrical','Slow cranking or clicking','Weak battery, bad connection or starter','This week'],
+['Body','Uneven panel gaps after a hit','Bent mounts or structure behind the panel','This week'],
+['Body','Chipped paint or bubbling','Exposed metal starting to rust','Next visit']];
+const T=['All',...new Set(W.map(w=>w[0]))];
+$('pick').innerHTML=T.map((t,i)=>`<button type="button" aria-pressed="${!i}">${t}</button>`).join('');
+const show=t=>$('rows').innerHTML=W.filter(w=>t=='All'||w[0]==t).map(w=>`<tr><td>${w[1]}</td><td>${w[2]}</td><td class="${w[3]=='Stop driving'?'now':''}">${w[3]}</td></tr>`).join('');
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const o of $('pick').children)o.setAttribute('aria-pressed',o==b);show(b.textContent)});show('All');
+// Appointment requests
+const F=$('bk-form'),D=$('b-day'),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+D.min=iso(new Date());
+const names=['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'];
+const problem=e=>{const v=e.value.trim();
+if(e==D&&e.validity.badInput)return 'Enter a full date.';
+if(e.dataset.req&&!v)return e.dataset.req;
+if(e.id=='b-phone'&&v.replace(/\D/g,'').length<10)return 'Enter a 10-digit phone number.';
+if(e.id=='b-email'&&v&&!e.validity.valid)return 'Check the email address.';
+if(e==D){if(v<iso(new Date()))return 'Choose today or a later day.';const w=new Date(v+'T12:00').getDay();if(SHOP.closedDays.includes(w))return `The shop is closed on ${names[w]}. Choose another day.`}
+return ''};
+const fields=[...F.querySelectorAll('.f input,.f select,.f textarea')];
+const mark=e=>{const m=problem(e);let p=$(e.id+'-e');if(!p){p=document.createElement('p');p.id=e.id+'-e';p.className='err';e.after(p);e.setAttribute('aria-describedby',p.id)}p.textContent=m;p.hidden=!m;e.setAttribute('aria-invalid',!!m);return m};
+fields.forEach(e=>e.addEventListener('change',()=>{if(e.value||e.getAttribute('aria-invalid')=='true')mark(e)}));
+const finish=live=>{$('d-head').textContent=live?'Request sent':'This is a preview, so nothing was sent';
+$('d-text').textContent=live?`The shop will contact you to confirm a time. To change anything, call ${SHOP.phone}.`:'On the finished site, the shop would receive these details:';
+$('d-again').textContent=live?'Send another request':'Back to the form';
+$('d-list').replaceChildren(...fields.filter(e=>e.value.trim()).flatMap(e=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=e.name[0].toUpperCase()+e.name.slice(1);d.textContent=e==D?new Date(e.value+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):e.value;return[t,d]}));
+if(live)F.reset();F.hidden=true;$('done').hidden=false;$('done').focus()};
+F.addEventListener('submit',async ev=>{ev.preventDefault();$('b-err').hidden=true;
+const bad=fields.filter(mark);if(bad.length)return bad[0].focus();
+if(!SHOP.bookingLive)return finish(false);
+$('b-send').disabled=true;
+try{const a=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(F)).toString()});if(!a.ok)throw 0;finish(true)}
+catch{$('b-err').textContent=`Your request did not go through. Try again, or call ${SHOP.phone}.`;$('b-err').hidden=false}
+$('b-send').disabled=false});
+$('d-again').addEventListener('click',()=>{$('done').hidden=true;F.hidden=false;$('b-name').focus()});
+}
+</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
