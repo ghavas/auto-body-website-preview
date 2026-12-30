@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Saira+Semi+Condensed:wght@600;700&display=swap">
 <style>
 /* Brand colors: change these when the shop colors arrive */
-:root{color-scheme:light;--wall:#1b57c6;--ink:#0d1116;--accent:#ff7a1a;--hover:#ffa45e;--alert:#a84300;--white:#fff;--pale:#e8f0fd}
+:root{color-scheme:light;--wall:#1b57c6;--ink:#0d1116;--blue2:#123f98;--accent:#ff7a1a;--hover:#ffa45e;--alert:#a84300;--white:#fff;--pale:#e8f0fd}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
 body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
@@ -20,8 +20,8 @@ h3{font-size:22px}
 p{margin:.5em 0 0;max-width:66ch}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.draft{background:var(--ink);color:#fff;font-size:14px;padding:8px max(5vw,16px)}
-.hero{color:#fff;background:linear-gradient(#123f98,var(--wall) 74%,#27467f 74%,#1c3361)}
+.draft{background:var(--accent);color:var(--ink);font-weight:600;font-size:14px;padding:8px max(5vw,16px)}
+.hero{color:#fff;background:linear-gradient(#123f98,var(--wall) 74%,#164aae 74%,#0f3787)}
 header{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding:14px max(5vw,16px)}
 header b{font:700 23px/1.1 "Saira Semi Condensed",sans-serif;margin-right:auto}
 nav{display:flex;flex-wrap:wrap;gap:0 22px}
@@ -40,17 +40,17 @@ nav a:hover{text-decoration:underline}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:ew-resize}
 .duo{display:grid;grid-template-columns:1fr 1fr}
 .duo>section{padding:clamp(44px,6vw,84px) max(5vw,16px)}
-.duo .a{background:var(--accent);color:var(--ink)}.duo .b{background:var(--ink);color:#fff}
+.duo .a{background:var(--accent);color:var(--ink)}.duo .b{background:var(--blue2);color:#fff}
 .duo dl{margin:0}dt{font:700 21px/1.2 "Saira Semi Condensed",sans-serif;margin-top:20px}dd{margin:4px 0 0;max-width:54ch}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px;margin:0;padding:0;list-style:none}
 .steps li{border-top:3px solid var(--accent);padding-top:12px}
 @media(min-width:900px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pale{background:var(--pale)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.pick button{min-height:44px;padding:0 16px;font:600 16px "Public Sans",sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:4px;cursor:pointer}
-.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pick button{min-height:44px;padding:0 16px;font:600 16px "Public Sans",sans-serif;border:2px solid var(--blue2);background:none;color:var(--blue2);border-radius:4px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--blue2);color:#fff}
 table{width:100%;border-collapse:collapse;font-size:16px}
-th{text-align:left;padding:8px 16px 8px 0;border-bottom:2px solid var(--ink)}
+th{text-align:left;padding:8px 16px 8px 0;border-bottom:2px solid var(--blue2);color:var(--blue2)}
 td{padding:13px 16px 13px 0;border-bottom:1px solid #b9c8e2;vertical-align:top}
 td:first-child,.now{font-weight:700}.now{color:var(--alert)}
 .wall{background:var(--wall);color:#fff}
@@ -72,7 +72,8 @@ button.btn{border:0;font:700 17px "Public Sans",sans-serif;cursor:pointer}button
 #done{border-top:3px solid var(--accent);padding-top:14px}#done dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:0 16px}
 #done dt,#done dd{font:16px/1.5 "Public Sans",sans-serif;margin:0;padding:8px 0;overflow-wrap:anywhere}#done dt{font-weight:700}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}#done dl{grid-template-columns:minmax(0,7em) minmax(0,1fr)}}
-footer{background:var(--ink);color:#fff;padding:26px max(5vw,16px);font-size:15px}
+.band:not(.wall) :is(h2,h3),summary{color:var(--blue2)}
+footer{background:var(--blue2);color:#fff;padding:26px max(5vw,16px);font-size:15px}
 @media(max-width:760px){.duo,.faq,.book{grid-template-columns:minmax(0,1fr)}#car .lab{display:none}#car{margin-top:26px}
 .stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid #b9c8e2}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-size:18px}}
 </style></head><body>
